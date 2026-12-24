@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #05080f;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  /* Crisp accessible focus ring across all interactive elements */
+  :focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle broadcast grid & stadium glow background */
+.stadium-bg {
+  background-color: #05080f;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 185, 129, 0.14), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 95% 15%, rgba(59, 130, 246, 0.08), transparent 60%),
+    linear-gradient(rgba(30, 47, 79, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 47, 79, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+.glass-panel {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.88), rgba(10, 16, 29, 0.94));
+  border: 1px solid rgba(51, 65, 85, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #0f172a 25%, #1e2f4f 50%, #0f172a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite linear;
+}
+
+/* Slim dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a101d;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2f4f;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2d446e;
+}
