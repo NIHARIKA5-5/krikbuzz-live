@@ -83,6 +83,7 @@ export const api = {
   me: () => request('/auth/me'),
 
   getMatches: () => request('/matches'),
+  getRealMatches: () => request('/matches/real'),
   getMatch: (id = 'demo') => request(`/matches/${encodeURIComponent(id)}`),
   getBalls: (id = 'demo', since = 0) =>
     request(`/matches/${encodeURIComponent(id)}/balls?since=${encodeURIComponent(since)}`),
