@@ -37,6 +37,9 @@ export const env = {
   corsOrigins: parseOrigins(process.env.CORS_ORIGINS),
   geminiApiKey: process.env.GEMINI_API_KEY || '',
   geminiModel: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+  // Cricket Data API
+  cricketApiKey: process.env.CRICKET_API_KEY || '',
+  
   simulatorIntervalMs: Number(process.env.SIMULATOR_INTERVAL_MS) || 3000,
   simulatorAutoStart:
     process.env.SIMULATOR_AUTO_START !== 'false' &&
