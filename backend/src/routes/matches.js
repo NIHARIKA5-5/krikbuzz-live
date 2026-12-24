@@ -11,7 +11,10 @@ import {
 } from '../services/simulator.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { getConnectedClientCount } from '../realtime/socket.js';
-import { getRealCricketMatches } from '../services/cricketData.js';
+import {
+  getRealCricketMatches,
+  getUpcomingCricketMatches,
+} from '../services/cricketData.js';
 
 const router = Router();
 
@@ -46,6 +49,20 @@ router.get('/real', async (_req, res, next) => {
       source: result.source,
       count: result.matches.length,
       matches: result.matches,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+// GET /api/matches/upcoming
+router.get('/upcoming', async (_req, res, next) => {
+  try {
+    const matches = await getUpcomingCricketMatches();
+
+    res.json({
+      source: 'cricketdata',
+      count: matches.length,
+      matches,
     });
   } catch (err) {
     next(err);
