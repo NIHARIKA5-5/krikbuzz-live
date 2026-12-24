@@ -21,7 +21,27 @@ function getCategory(status = '') {
 
   return 'upcoming';
 }
+function formatMatchDate(match) {
+  const dateValue = match.dateTimeGMT || match.date;
 
+  if (!dateValue) return 'Date unavailable';
+
+  const date = new Date(dateValue);
+
+  if (Number.isNaN(date.getTime())) {
+    return match.date || 'Date unavailable';
+  }
+
+  return new Intl.DateTimeFormat('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+    timeZone: 'Asia/Kolkata',
+  }).format(date) + ' IST';
+}
 export function MatchesPage() {
   const [matches, setMatches] = useState([]);
   const [filter, setFilter] = useState('all');
@@ -227,7 +247,7 @@ export function MatchesPage() {
 
                 <span className="inline-flex items-center gap-1">
                   <CalendarDays className="w-3 h-3" />
-                  {match.date || 'Date unavailable'}
+                  {formatMatchDate(match) || 'Date unavailable'}
                 </span>
               </div>
             </article>
