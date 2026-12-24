@@ -44,6 +44,7 @@ export async function getRealCricketMatches() {
   cachedMatches = result.data.map((match) => ({
     matchId: `real-${match.id}`,
     externalId: match.id,
+    seriesId: match.series_id || null,
     title: match.name,
     matchType: match.matchType,
     teams: match.teams || [],
