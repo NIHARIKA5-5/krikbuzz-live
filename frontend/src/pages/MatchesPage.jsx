@@ -24,18 +24,33 @@ export function MatchesPage() {
   const [error, setError] = useState('');
 
   const loadMatches = async () => {
-    setLoading(true);
-    setError('');
+  setLoading(true);
+  setError('');
 
-    try {
-      const result = await api.getRealMatches();
-      setMatches(result.matches || []);
-    } catch (err) {
-      setError(err.message || 'Unable to load matches.');
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    const [realResult, upcomingResult] = await Promise.all([
+      api.getRealMatches(),
+      api.getUpcomingMatches(),
+    ]);
+
+    const combined = [
+      ...(realResult.matches || []),
+      ...(upcomingResult.matches || []),
+    ];
+
+    const uniqueMatches = Array.from(
+      new Map(
+        combined.map((match) => [match.externalId, match])
+      ).values()
+    );
+
+    setMatches(uniqueMatches);
+  } catch (err) {
+    setError(err.message || 'Unable to load matches.');
+  } finally {
+    setLoading(false);
+  }
+};
 
   useEffect(() => {
     loadMatches();
