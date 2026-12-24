@@ -84,6 +84,7 @@ export const api = {
 
   getMatches: () => request('/matches'),
   getRealMatches: () => request('/matches/real'),
+  getUpcomingMatches: () => request('/matches/upcoming'),
   getMatch: (id = 'demo') => request(`/matches/${encodeURIComponent(id)}`),
   getBalls: (id = 'demo', since = 0) =>
     request(`/matches/${encodeURIComponent(id)}/balls?since=${encodeURIComponent(since)}`),
