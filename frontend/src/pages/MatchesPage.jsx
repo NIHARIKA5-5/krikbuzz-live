@@ -1,6 +1,11 @@
 
 import React, { useEffect, useState } from 'react';
-import { RefreshCw, Trophy, Radio, CalendarDays } from 'lucide-react';
+import {
+  RefreshCw,
+  Trophy,
+  Radio,
+  CalendarDays,
+} from 'lucide-react';
 import { api } from '../api/client.js';
 
 function getCategory(status = '') {
@@ -24,33 +29,33 @@ export function MatchesPage() {
   const [error, setError] = useState('');
 
   const loadMatches = async () => {
-  setLoading(true);
-  setError('');
+    setLoading(true);
+    setError('');
 
-  try {
-    const [realResult, upcomingResult] = await Promise.all([
-      api.getRealMatches(),
-      api.getUpcomingMatches(),
-    ]);
+    try {
+      const [realResult, upcomingResult] = await Promise.all([
+        api.getRealMatches(),
+        api.getUpcomingMatches(),
+      ]);
 
-    const combined = [
-      ...(realResult.matches || []),
-      ...(upcomingResult.matches || []),
-    ];
+      const combined = [
+        ...(realResult.matches || []),
+        ...(upcomingResult.matches || []),
+      ];
 
-    const uniqueMatches = Array.from(
-      new Map(
-        combined.map((match) => [match.externalId, match])
-      ).values()
-    );
+      const uniqueMatches = Array.from(
+        new Map(
+          combined.map((match) => [match.externalId, match])
+        ).values()
+      );
 
-    setMatches(uniqueMatches);
-  } catch (err) {
-    setError(err.message || 'Unable to load matches.');
-  } finally {
-    setLoading(false);
-  }
-};
+      setMatches(uniqueMatches);
+    } catch (err) {
+      setError(err.message || 'Unable to load matches.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     loadMatches();
@@ -85,7 +90,9 @@ export function MatchesPage() {
           disabled={loading}
           className="inline-flex items-center gap-2 rounded-xl bg-pitch-800 border border-pitch-700 px-4 py-2 text-sm text-slate-200 hover:text-white disabled:opacity-50"
         >
-          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw
+            className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`}
+          />
           Refresh
         </button>
       </div>
@@ -114,7 +121,10 @@ export function MatchesPage() {
       )}
 
       {error && (
-        <div role="alert" className="glass-panel rounded-xl p-4 text-sm text-crimson-300">
+        <div
+          role="alert"
+          className="glass-panel rounded-xl p-4 text-sm text-crimson-300"
+        >
           {error}
           <button onClick={loadMatches} className="ml-3 underline">
             Try again
@@ -146,19 +156,35 @@ export function MatchesPage() {
                   <p className="text-xs text-turf-400 font-semibold uppercase tracking-wider">
                     {match.matchType || 'Cricket'} Match
                   </p>
+
                   <h2 className="text-sm font-bold text-white mt-1">
                     {match.title}
                   </h2>
+
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    {(match.teams || []).map((team) => (
+                      <span
+                        key={team}
+                        className="rounded-lg bg-pitch-800 border border-pitch-700 px-3 py-1.5 text-xs font-semibold text-white"
+                      >
+                        {team}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
-                <span className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
-                  category === 'live'
-                    ? 'bg-crimson-500/15 text-crimson-300'
-                    : category === 'completed'
-                    ? 'bg-slate-700 text-slate-300'
-                    : 'bg-blue-500/15 text-blue-300'
-                }`}>
-                  {category === 'live' ? <Radio className="w-3 h-3" /> : null}
+                <span
+                  className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
+                    category === 'live'
+                      ? 'bg-crimson-500/15 text-crimson-300'
+                      : category === 'completed'
+                        ? 'bg-slate-700 text-slate-300'
+                        : 'bg-blue-500/15 text-blue-300'
+                  }`}
+                >
+                  {category === 'live' && (
+                    <Radio className="w-3 h-3" />
+                  )}
                   {category.toUpperCase()}
                 </span>
               </div>
@@ -173,10 +199,15 @@ export function MatchesPage() {
                       <span className="text-sm text-slate-300">
                         {innings.team}
                       </span>
+
                       <span className="font-mono font-bold text-white">
                         {innings.runs ?? '-'}
-                        {innings.wickets !== null ? `/${innings.wickets}` : ''}
-                        {innings.overs !== null ? ` (${innings.overs} ov)` : ''}
+                        {innings.wickets !== null
+                          ? `/${innings.wickets}`
+                          : ''}
+                        {innings.overs !== null
+                          ? ` (${innings.overs} ov)`
+                          : ''}
                       </span>
                     </div>
                   ))
@@ -193,6 +224,7 @@ export function MatchesPage() {
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                 <span>{match.venue}</span>
+
                 <span className="inline-flex items-center gap-1">
                   <CalendarDays className="w-3 h-3" />
                   {match.date || 'Date unavailable'}
