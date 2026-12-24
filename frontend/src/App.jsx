@@ -12,6 +12,7 @@ import { LeaderboardPage } from './pages/LeaderboardPage.jsx';
 import { FanChatPage } from './pages/FanChatPage.jsx';
 import { AskAIPage } from './pages/AskAIPage.jsx';
 import { AdminPage } from './pages/AdminPage.jsx';
+import { MatchesPage } from './pages/MatchesPage.jsx';
 
 function MatchCentreRoutes() {
   const stream = useMatchStream('demo');
@@ -43,6 +44,7 @@ function MatchCentreRoutes() {
             />
           }
         />
+        <Route path="/matches" element={<MatchesPage />} />
         <Route
           path="/commentary"
           element={<CommentaryPage balls={stream.balls} loading={stream.loading} />}
