@@ -7,6 +7,12 @@ let cachedMatches = [];
 let lastFetchedAt = 0;
 const CACHE_DURATION = 60 * 1000; // 60 seconds
 
+const ALL_MATCHES_API_URL = 'https://api.cricapi.com/v1/matches';
+const SCHEDULE_CACHE_DURATION = 6 * 60 * 60 * 1000; // 6 hours
+
+let scheduledMatches = [];
+let lastScheduleFetchAt = 0;
+
 export async function getRealCricketMatches() {
   if (!env.cricketApiKey) {
     return {
