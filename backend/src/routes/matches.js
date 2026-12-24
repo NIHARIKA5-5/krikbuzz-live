@@ -11,6 +11,7 @@ import {
 } from '../services/simulator.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { getConnectedClientCount } from '../realtime/socket.js';
+import { getRealCricketMatches } from '../services/cricketData.js';
 
 const router = Router();
 
@@ -35,6 +36,21 @@ router.get('/', async (_req, res, next) => {
   }
 });
 
+// GET /api/matches/real
+// Fetch real current cricket matches from Cricket Data API
+router.get('/real', async (_req, res, next) => {
+  try {
+    const result = await getRealCricketMatches();
+
+    res.json({
+      source: result.source,
+      count: result.matches.length,
+      matches: result.matches,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
 // GET /api/matches/:id
 router.get('/:id', async (req, res, next) => {
   try {
